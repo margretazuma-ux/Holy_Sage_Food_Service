@@ -332,7 +332,7 @@
       </div>
       <label>Bezorgadres, dieetwensen en opmerkingen<textarea name="Opmerkingen" rows="3"></textarea></label>
       <label class="check"><input name="Mocktails" type="checkbox" value="Ja">Mocktails toevoegen (€6,99 p.p.)</label>
-                  <div id="status" class="status err" hidden></div>
+      <div id="status" class="status err" hidden></div>
       <button class="btn btn-green" type="submit" id="send">Verstuur aanvraag</button>
       <button class="btn btn-outline" type="button" id="wa">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#24443A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/></svg>
@@ -343,11 +343,11 @@
 </dialog>
 
 <script>
-  // ==== SETTINGS: put your new Gmail here ====
+  // ==== SETTINGS ====
   const EMAIL = "azumamargret@gmail.com";
-  const FORM_ID = "f214cdbd7acf09042ac438741358a03c"; // FormSubmit form code for azumamargret@gmail.com
+  const WEB3FORMS_KEY = "350e78cc-7857-4e6d-a4c9-b1d7a12ee3ab"; // Web3Forms access key, sends to azumamargret@gmail.com
   const WHATSAPP = "31626048792";
-  // ===========================================
+  // ==================
 
   const dlg = document.getElementById('order');
   const form = document.getElementById('order-form');
@@ -380,19 +380,18 @@
     if (!form.checkValidity()) { form.reportValidity(); return; }
     const data = Object.fromEntries(new FormData(form).entries());
     if (!data.Mocktails) data.Mocktails = 'Nee';
-    data._subject = 'Nieuwe bestelling: ' + data.Pakket + ' · ' + data.Bedrijf;
-    data._replyto = data.email;
-    data._template = 'table';
-    data._captcha = 'false';
+    data.access_key = WEB3FORMS_KEY;
+    data.subject = 'Nieuwe bestelling: ' + data.Pakket + ' · ' + data.Bedrijf;
+    data.from_name = 'Holy Sage website';
     send.disabled = true; send.textContent = 'Versturen...';
     try {
-      const res = await fetch('https://formsubmit.co/ajax/' + FORM_ID, {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
       });
       const json = await res.json().catch(() => ({}));
-      if (res.ok && String(json.success) === 'true') { form.reset(); form.hidden = true; done.hidden = false; }
+      if (res.ok && json.success) { form.reset(); form.hidden = true; done.hidden = false; }
       else throw new Error(json.message || ('HTTP ' + res.status));
     } catch (err) {
       status.textContent = 'Versturen is niet gelukt. Probeer het nog eens of stuur je aanvraag via WhatsApp. (' + err.message + ')';
