@@ -10,8 +10,8 @@ const GATHER = {
     time: '',                          // e.g. '18:00 – 21:30'
     venue: 'Enschede',                 // e.g. 'FRIDA, Enschede'
     price: 30,                         // price per adult in euros
-    childPrice: 15,                    // price per child (13 and under) in euros
-    capacity: 50,                      // maximum number of guests
+    childPrice: 0,                     // 0 = children pay the adult price
+    capacity: 0,                       // 0 = no seat count shown
     paymentUrl: ''                     // e.g. 'https://...'
   },
   oudejaarsavond: {
@@ -19,14 +19,14 @@ const GATHER = {
     time: '',
     venue: 'Enschede',
     price: 30,
-    childPrice: 15,
-    capacity: 50,
+    childPrice: 0,
+    capacity: 0,
     paymentUrl: ''
   }
 };
 /* SEAT COUNTDOWN: paste the web app link of your Google Sheet booking
    script here (see the instructions). Leave it empty and bookings go
-   by email only, and the page shows "max. 50 seats". */
+   by email only, and no seat count is shown. */
 const SHEET_URL = '';
 const FORM_ID = "info@holysagefoodservice.com"; // FormSubmit: bookings are emailed to this address
 const WHATSAPP = "31626048792";
