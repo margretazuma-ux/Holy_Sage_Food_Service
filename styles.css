@@ -209,3 +209,17 @@ dialog.order form{margin-top:20px}
 .when span{display:inline-flex;align-items:center;gap:6px}
 .veg{display:inline-flex;align-items:center;gap:3px;vertical-align:1px;margin-left:2px;padding:1px 7px 1px 5px;border-radius:999px;background:var(--leaf-bg);color:var(--leaf);font-size:12px;font-weight:600;white-space:nowrap}
 .plant .veg{background:#fff;margin:0 4px 0 0}
+[hidden]{display:none !important}
+.book-head{padding:22px 24px 18px;gap:4px}
+.book-head h2{font-size:26px}
+.book-head .meta{font-size:14px;color:var(--text)}
+.book-head .meta-seats{font-size:13px;font-weight:600;color:var(--gold-ink)}
+.book form{padding:20px 24px 24px;gap:12px}
+.book .fields{gap:12px}
+.book .total{padding-top:10px}
+@media (max-width:520px){
+  .book .fields{grid-template-columns:1fr 1fr}
+  .book .fields label:nth-child(-n+4){grid-column:1/-1}
+  .book-head{padding:20px 20px 16px}
+  .book form{padding:18px 20px 22px}
+}
